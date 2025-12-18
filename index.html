@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timedoor Competition Timer</title>
+
+    <!-- Google Fonts - Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <h1 class="title">⏱️ Competition Timer</h1>
+            <p class="subtitle">Set your time and let's go!</p>
+        </header>
+
+        <!-- Timer Display -->
+        <div class="timer-display">
+            <div class="time-segment">
+                <span id="hours" class="time-value">00</span>
+                <span class="time-label">Hours</span>
+            </div>
+            <span class="time-separator">:</span>
+            <div class="time-segment">
+                <span id="minutes" class="time-value">00</span>
+                <span class="time-label">Minutes</span>
+            </div>
+            <span class="time-separator">:</span>
+            <div class="time-segment">
+                <span id="seconds" class="time-value">00</span>
+                <span class="time-label">Seconds</span>
+            </div>
+        </div>
+
+        <!-- Time Input Section -->
+        <div class="time-input-section">
+            <h2 class="section-title">Set Time</h2>
+            <div class="time-inputs">
+                <div class="input-group">
+                    <label for="input-hours">Hours</label>
+                    <input type="number" id="input-hours" min="0" max="99" value="0" placeholder="00">
+                </div>
+                <div class="input-group">
+                    <label for="input-minutes">Minutes</label>
+                    <input type="number" id="input-minutes" min="0" max="59" value="5" placeholder="00">
+                </div>
+                <div class="input-group">
+                    <label for="input-seconds">Seconds</label>
+                    <input type="number" id="input-seconds" min="0" max="59" value="0" placeholder="00">
+                </div>
+            </div>
+            <button id="set-time-btn" class="btn btn-set">
+                <span class="btn-icon">✓</span> Set Time
+            </button>
+        </div>
+
+        <!-- Main Controls -->
+        <div class="controls-section">
+            <button id="start-btn" class="btn btn-primary">
+                <span class="btn-icon">▶</span> Start
+            </button>
+            <button id="pause-btn" class="btn btn-warning" disabled>
+                <span class="btn-icon">⏸</span> Pause
+            </button>
+            <button id="reset-btn" class="btn btn-danger">
+                <span class="btn-icon">↺</span> Reset
+            </button>
+            <button id="fullscreen-btn" class="btn btn-fullscreen">
+                <span class="btn-icon">⛶</span> Fullscreen
+            </button>
+        </div>
+
+        <!-- Time Adjustment Controls -->
+        <div class="adjustment-section">
+            <h2 class="section-title">Quick Adjust</h2>
+            <div class="adjustment-buttons">
+                <button class="btn btn-adjust btn-subtract" data-seconds="-60">
+                    <span class="adjust-icon">−</span> 1 min
+                </button>
+                <button class="btn btn-adjust btn-subtract" data-seconds="-30">
+                    <span class="adjust-icon">−</span> 30 sec
+                </button>
+                <button class="btn btn-adjust btn-subtract" data-seconds="-10">
+                    <span class="adjust-icon">−</span> 10 sec
+                </button>
+                <button class="btn btn-adjust btn-add" data-seconds="10">
+                    <span class="adjust-icon">+</span> 10 sec
+                </button>
+                <button class="btn btn-adjust btn-add" data-seconds="30">
+                    <span class="adjust-icon">+</span> 30 sec
+                </button>
+                <button class="btn btn-adjust btn-add" data-seconds="60">
+                    <span class="adjust-icon">+</span> 1 min
+                </button>
+            </div>
+        </div>
+
+        <!-- Status Message -->
+        <div id="status-message" class="status-message"></div>
+    </div>
+
+    <!-- Audio element for alarm sound -->
+    <audio id="alarm-sound" preload="auto">
+        <!-- Using a data URI for a simple beep sound to avoid external dependencies -->
+    </audio>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+
+</html>
